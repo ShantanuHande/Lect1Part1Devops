@@ -1,0 +1,159 @@
+<!-- Your HTML code here -->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Docker & Kubernetes — Cheat Sheet</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="#">Dockernetes</a>
+      <nav class="nav" id="nav">
+        <a href="#features">Features</a>
+        <a href="#commands">Commands</a>
+        <a href="#compare">Compare</a>
+        <a href="#resources">Resources</a>
+      </nav>
+      <button id="nav-toggle" class="nav-toggle">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Docker & Kubernetes</h1>
+          <p class="lead">
+            Build, ship and orchestrate containers. Concise cheat-sheet,
+            quick commands, and best practices for developers and SREs.
+          </p>
+          <div class="cta-row">
+            <a class="btn" href="#commands">Get Commands</a>
+            <button id="dark-toggle" class="btn ghost">Toggle Theme</button>
+          </div>
+        </div>
+        <div class="card code-card">
+          <h3>Quick Start</h3>
+          <pre><code id="quick-code"># Build & run a docker image
+docker build -t myapp:latest .
+docker run -p 8080:80 myapp:latest
+
+# Apply k8s manifest
+kubectl apply -f k8s/deployment.yaml
+kubectl get pods -w</code></pre>
+          <button class="btn small" data-copy-target="quick-code">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="container features">
+      <h2>Key Concepts</h2>
+      <div class="grid features-grid">
+        <article class="feature">
+          <h4>Containerization (Docker)</h4>
+          <p>Package your app and dependencies into lightweight, portable containers.</p>
+        </article>
+        <article class="feature">
+          <h4>Orchestration (Kubernetes)</h4>
+          <p>Deploy, scale and manage containers across clusters using declarative APIs.</p>
+        </article>
+        <article class="feature">
+          <h4>Images & Registries</h4>
+          <p>Images are immutable; use registries (Docker Hub, ECR, GCR) for distribution.</p>
+        </article>
+        <article class="feature">
+          <h4>Services & Networking</h4>
+          <p>Use Services for stable networking, Ingress for HTTP routing and ConfigMaps/Secrets for config.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="commands" class="container commands">
+      <h2>Common Commands</h2>
+      <div class="grid commands-grid">
+        <div class="card">
+          <h3>Docker</h3>
+          <ul class="cmd-list">
+            <li><code>docker build -t &lt;name&gt; .</code></li>
+            <li><code>docker images</code></li>
+            <li><code>docker run -p 8080:80 &lt;image&gt;</code></li>
+            <li><code>docker ps -a</code></li>
+            <li><code>docker rm $(docker ps -aq)</code></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Kubernetes</h3>
+          <ul class="cmd-list">
+            <li><code>kubectl apply -f &lt;file&gt;</code></li>
+            <li><code>kubectl get pods,svc,deploy</code></li>
+            <li><code>kubectl describe pod &lt;pod&gt;</code></li>
+            <li><code>kubectl logs -f &lt;pod&gt;</code></li>
+            <li><code>kubectl port-forward &lt;pod&gt; 8080:80</code></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>YAML Snippet</h3>
+          <pre class="yaml"><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: myapp
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      containers:
+      - name: myapp
+        image: myapp:latest
+        ports:
+        - containerPort: 80</code></pre>
+          <button class="btn small" data-copy-target="yaml">Copy YAML</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="container compare">
+      <h2>Docker vs Kubernetes</h2>
+      <div class="compare-grid">
+        <div class="compare-item">
+          <h4>Docker</h4>
+          <p>Container engine & tooling for creating and running containers.</p>
+        </div>
+        <div class="compare-item">
+          <h4>Kubernetes</h4>
+          <p>Cluster orchestration platform to manage containers at scale.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources" class="container resources">
+      <h2>Resources</h2>
+      <div class="grid resources-grid">
+        <a class="resource" href="#">Docker Docs</a>
+        <a class="resource" href="#">Kubernetes Docs</a>
+        <a class="resource" href="#">Play with Docker</a>
+        <a class="resource" href="#">Katacoda - K8s Scenarios</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>Made with ❤️ for developers • Dockernetes cheat sheet</span>
+      <small>Commands are for demonstration — adapt to your environment.</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
